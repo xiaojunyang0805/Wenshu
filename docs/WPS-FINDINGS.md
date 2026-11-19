@@ -1048,10 +1048,27 @@ than the room the first part had, so a minimum taller than a page doesn't come b
 
 With F60 and F61, `dc-administrative-82eb70e86d`'s pages 11 and 12 match WPS line for line
 (page 12's note started 18 pt high). Its next difference is a nested table split across pages 13
-to 16 (an empty band at the top of page 14, an empty page 16), not explained yet.
+to 16 (an empty band at the top of page 14, an empty page 16): F62.
+
+## F62. Turned text in a split row stays in the part on the first page
+
+`dc-administrative-82eb70e86d`'s nested table has a `绩效指标` cell turned `tbRlV`, centred, merged
+down ten rows that a page break splits. WPS draws its text once, on the first page, centred in
+the part of the cell there (340 to 376 pt; the part runs from about 222 pt to the cut). Wenshu
+moved turned text on whole like a picture; because the merged cell starts high on the page, the
+row's continuation then moved down by everything above the cut too: an empty band of 250 pt at
+the top of page 14, the row running on to page 15 and an empty page 16. Wenshu now keeps turned
+text that the cut runs through on the page, moved along its lines as its paragraph's alignment
+places it in the part's length (start: unchanged, centre: half the overrun, end: all of it; `btLr`
+lines start at the bottom, so the other way round), when its text fits there; otherwise it still
+moves on whole. Measured on this document only (one centred `tbRlV` cell): Wenshu's text is 7 pt
+lower than WPS's, so WPS's part may end above the cut (where the merged `效益指标` cell beside it
+splits its own lines, `效益指` on page 13 in WPS, whole on page 14 in Wenshu).
 
 ## Still to measure
 
+- Turned split-row text with start or end alignment, and `btLr` (F62 measured one centred
+  `tbRlV` cell); where WPS's first part ends beside a merged cell that splits its lines.
 - Whether every right-compressible mark gets the free line-end half, not only `，` (F1).
 - How the squeeze interacts with justification (`jc=both`) and kinsoku.
 - `w:topLinePunct` (F5).

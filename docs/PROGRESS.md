@@ -2,6 +2,19 @@
 
 Newest first. One entry per working session: what landed, what was verified, what's next.
 
+## 2026-11-19: 195 / 200: turned text stays in a split row's first part (0101, F62); `82eb70e86d` matches
+
+- **`82eb70e86d`** (WPS 17 pages, Wenshu 19): variants of the document traced the empty band on
+  page 14 and the empty page 16 to the nested table's `绩效指标` cell, turned `tbRlV` and merged
+  over ten rows (without the turn: 17 pages). Wenshu moved turned text on whole when a page break
+  cut through it, and the row's continuation moved down with it from the merged cell's top. WPS
+  keeps the text on the first page, centred in the part there (F62). **0101** keeps turned text
+  the cut runs through, placed by its paragraph alignment in the part, when it fits; one new test
+  (fails without it). The text is still 7 pt below WPS's; `效益指标` beside it splits its lines in
+  WPS and moves whole in Wenshu.
+- **Gates:** Windows 194 → **195 / 200**, 0.9478 → 0.9479. Baselines updated.
+- **Still off (5):** `2d6a9da333`, `228229e95c`, `cd82c17bf5`, `f7d3afdfdb`, `9c189a35a9`.
+
 ## 2026-11-19: 194 / 200: split rows follow WPS (0100, F60, F61); `a180b9d578` matches
 
 - **Checkout moved** to `E:\2027\Wenshu` (tool paths, `d636206`); gate unchanged after the move.
