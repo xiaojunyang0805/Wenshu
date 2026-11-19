@@ -12,7 +12,8 @@ Newest first. One entry per working session: what landed, what was verified, wha
   the cut runs through, placed by its paragraph alignment in the part, when it fits; one new test
   (fails without it). The text is still 7 pt below WPS's; `效益指标` beside it splits its lines in
   WPS and moves whole in Wenshu.
-- **Gates:** Windows 194 → **195 / 200**, 0.9478 → 0.9479. Baselines updated.
+- **Gates:** Windows 194 → **195 / 200**, 0.9478 → 0.9479; Linux 194 → **195 / 200**, 0.9357 →
+  0.9358. No document lower. Baselines updated.
 - **Still off (5):** `2d6a9da333`, `228229e95c`, `cd82c17bf5`, `f7d3afdfdb`, `9c189a35a9`.
 
 ## 2026-11-19: 194 / 200: split rows follow WPS (0100, F60, F61); `a180b9d578` matches
