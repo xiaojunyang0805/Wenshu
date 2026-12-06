@@ -1,0 +1,58 @@
+diff --git a/crates/layout/src/para/grid.rs b/crates/layout/src/para/grid.rs
+index 19f57608d..69eba1660 100644
+--- a/crates/layout/src/para/grid.rs
++++ b/crates/layout/src/para/grid.rs
+@@ -113,12 +113,10 @@ pub(super) fn snap_chars(b: &mut Builder, text: &str, grid: &Grid) {
+         let (size, spacing) = b.styles.get(c.style as usize).map_or((base, 0.0), |st| (st.size * st.rc.scale / 100.0, st.rc.spacing * per_byte));
+         let adv = if grid.snap_all {
+             // `snapToChars` keeps every character in whole cells: an East Asian one as many as its
+-            // size needs at the default size, other text as many as its advance fills.
+-            let cells = if east_asian {
+-                (b.styles.get(c.style as usize).map_or(base, |st| st.size) / base).round()
+-            } else {
+-                (c.adv / pitch - 0.01).ceil()
+-            };
++            // size fills (WPS: on a 15.8 pt pitch 8–14 pt take one cell, 16–30 pt two, 36 pt
++            // three; on an 18 pt pitch 36 pt takes two), other text as many as its advance fills.
++            let fill = if east_asian { b.styles.get(c.style as usize).map_or(base, |st| st.size) } else { c.adv };
++            let cells = (fill / pitch - 0.01).ceil();
+             cells.clamp(1.0, 64.0) * pitch
+         } else {
+             grid.advance(size).map_or(pitch, |a| (a + spacing).max(0.0))
+diff --git a/crates/layout/src/tests/grid.rs b/crates/layout/src/tests/grid.rs
+index 39fb0b7be..2753f2acb 100644
+--- a/crates/layout/src/tests/grid.rs
++++ b/crates/layout/src/tests/grid.rs
+@@ -123,10 +123,18 @@ fn east_asian_text_of_any_size_keeps_its_size_plus_the_grid_adjustment() {
+ #[test]
+ fn snap_to_chars_keeps_every_character_in_whole_cells() {
+     // `snapToChars` exists to keep characters in whole cells: East Asian text takes as many cells
+-    // as its size needs at the default size (rounded), Latin text as many as its advance fills,
+-    // so in a mixed line every character starts on a cell boundary whatever its size.
+-    for scale in [1.0, 1.375, 0.75, 2.0] {
+-        let (mut d, size, pitch) = tight_grid("关于abc通知");
++    // as its size fills, Latin text as many as its advance fills, so in a mixed line every
++    // character starts on a cell boundary whatever its size. On this pitch (under the default
++    // size) WPS gives even a default-size ideograph two cells.
++    // On a pitch over the default size it is one cell up to the pitch, so 1.375 and 2 times the
++    // default size both take two.
++    let (_, size, _) = tight_grid("");
++    for (wide, scale) in [false, true].into_iter().flat_map(|w| [1.0, 1.375, 0.75, 2.0].map(|s| (w, s))) {
++        let (mut d, _, mut pitch) = tight_grid("关于abc通知");
++        if wide {
++            d = with_grid("关于abc通知", DocGridType::LinesAndChars, DocGrid::char_space_for(size + 2.0, size));
++            pitch = d.last_section.grid_char_pitch(size).unwrap();
++        }
+         d.last_section.doc_grid.as_mut().unwrap().kind = DocGridType::SnapToChars;
+         if let Some(Block::Para(p)) = d.body.first_mut().map(std::sync::Arc::make_mut) {
+             p.runs[0].props.size = Some(size * scale);
+@@ -138,7 +146,8 @@ fn snap_to_chars_keeps_every_character_in_whole_cells() {
+             let cells = c.adv / pitch;
+             assert!((cells - cells.round()).abs() < 0.001 && cells >= 0.999, "cluster {k} at {} pt: {cells} cells", size * scale);
+             if text[c.start..].starts_with(|ch: char| para::is_east_asian(ch)) {
+-                assert!((cells - scale.round().max(1.0)).abs() < 0.001, "ideograph at {} pt takes {cells} cells", size * scale);
++                let want = (size * scale / pitch - 0.01).ceil();
++                assert!((cells - want).abs() < 0.001, "ideograph at {} pt takes {cells} cells, not {want}", size * scale);
+             }
+             let x = (line.xs[k] - line.xs[0]) / pitch;
+             assert!((x - x.round()).abs() < 0.001, "cluster {k} starts {x} cells in");

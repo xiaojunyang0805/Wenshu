@@ -1065,6 +1065,31 @@ moves on whole. Measured on this document only (one centred `tbRlV` cell): Wensh
 lower than WPS's, so WPS's part may end above the cut (where the merged `效益指标` cell beside it
 splits its own lines, `效益指` on page 13 in WPS, whole on page 14 in Wenshu).
 
+## F63. `snapToChars`: an East Asian character takes ceil(size / pitch) cells
+
+`w:docGrid w:type="snapToChars"`: WPS gives an ideograph as many whole cells as its size fills,
+not its size rounded against the default size. Probes in `out/hint-grid/probes2` (8–36 pt,
+pitches 15.8, 16, 17 and 18 pt): on a 15.8 pt pitch 8–14 pt take one cell, 16–30 pt two, 36 pt
+three; on an 18 pt pitch 36 pt takes two. So text at the default size on a pitch just under it
+takes two cells. Patch 0102 (upstream #5003).
+
+## F64. `w:hint="eastAsia"` characters go on the character grid
+
+Hinted characters of ambiguous script (“ ” — … ·, Greek Ο) take the grid advance like the
+ideographs beside them: 15.8 pt on a 15.8 pt `linesAndChars` grid for 16 pt, 21.8 pt at 22 pt.
+Under `snapToChars` they take the same cells. Unhinted, in the Latin font, they keep their own
+widths. Both layout modes are the same (`out/hint-grid/probes`). Patch 0103 (upstream #5005).
+In `dc-legal-27632a777a`, the hinted `……」` now wraps where WPS wraps it, but that page was
+already a line ahead of WPS's, from an earlier paragraph breaking 1–3 characters differently.
+The narrow ellipses had cancelled that error out, so the document drops 0.920 → 0.896.
+
+## F65. A line with a tab is squeezed like any other
+
+A line led by a tab breaks where the same text after a first-line indent to the tab's place
+breaks, in compatibility modes 14 and 15, overflow swept 0–12 pt (`out/hint-grid/probes_tab`).
+Only the marks after the line's last tab give up room: room before a tab only moves its start.
+Patch 0104 (upstream #5006).
+
 ## Still to measure
 
 - Turned split-row text with start or end alignment, and `btLr` (F62 measured one centred
