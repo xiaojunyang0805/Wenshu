@@ -2,6 +2,20 @@
 
 Newest first. One entry per working session: what landed, what was verified, what's next.
 
+## 2026-12-06: upstream review round in the queue (0102-0104, F63-F65); pin update planned
+
+- **Upstream:** eliets2's reviews on #5003, #5005 and #5006 answered with WPS measurements; all
+  five CJK PRs merged with main. WordCraft #778 moved DOCX to craft-libs, so #5005 and #5006 were
+  cut to their layout halves (the docx halves follow in craft-docx).
+- **0102** `snapToChars` cells = ceil(size / pitch) (F63); **0103** hinted characters go on the
+  character grid (F64); **0104** a line with a tab squeezes the marks after its last tab (F65),
+  and the compression tests run with a CJK font built in memory (they had all skipped).
+- **Gates:** Windows 195 / 200, 0.9479 → 0.9478; Linux 195 / 200, 0.9358 → 0.9357. One document
+  lower: `dc-legal-27632a777a` 0.920 → 0.896 (Windows): its hinted `……」` now wraps as in WPS,
+  which shows an earlier page-7 break difference the narrow ellipses had hidden. Baselines
+  updated.
+- **Next:** the pin update past #778, planned in `docs/PIN-UPDATE-PLAN.md`.
+
 ## 2026-11-19: 195 / 200: turned text stays in a split row's first part (0101, F62); `82eb70e86d` matches
 
 - **`82eb70e86d`** (WPS 17 pages, Wenshu 19): variants of the document traced the empty band on

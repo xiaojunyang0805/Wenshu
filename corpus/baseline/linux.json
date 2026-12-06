@@ -40,7 +40,7 @@
    "error": null,
    "pages": 4,
    "ref": 4,
-   "score": 0.9635
+   "score": 0.9634
   },
   "dc-administrative-43e2a0386f.docx": {
    "error": null,
@@ -436,7 +436,7 @@
    "error": null,
    "pages": 15,
    "ref": 15,
-   "score": 0.8992
+   "score": 0.8817
   },
   "dc-legal-2a32d09ff6.docx": {
    "error": null,
@@ -454,7 +454,7 @@
    "error": null,
    "pages": 9,
    "ref": 9,
-   "score": 0.9078
+   "score": 0.911
   },
   "dc-legal-8bb3586f93.docx": {
    "error": null,
@@ -478,7 +478,7 @@
    "error": null,
    "pages": 22,
    "ref": 22,
-   "score": 0.8709
+   "score": 0.873
   },
   "dc-legal-cd82c17bf5.docx": {
    "error": null,
@@ -532,7 +532,7 @@
    "error": null,
    "pages": 10,
    "ref": 10,
-   "score": 0.9353
+   "score": 0.9351
   },
   "dc-policies-38bfeee828.docx": {
    "error": null,
@@ -646,7 +646,7 @@
    "error": null,
    "pages": 16,
    "ref": 16,
-   "score": 0.8998
+   "score": 0.8996
   },
   "dc-reference-69d9f94c70.docx": {
    "error": null,
@@ -664,7 +664,7 @@
    "error": null,
    "pages": 8,
    "ref": 8,
-   "score": 0.9029
+   "score": 0.9028
   },
   "dc-reference-ce8e10b9e6.docx": {
    "error": null,
@@ -742,7 +742,7 @@
    "error": null,
    "pages": 25,
    "ref": 25,
-   "score": 0.8693
+   "score": 0.8694
   },
   "dc-reports-aa35f17a03.docx": {
    "error": null,
@@ -1201,8 +1201,8 @@
    "score": 0.8838
   }
  },
- "machine": "Windows-11-10.0.26200-SP0",
- "mean_score": 0.9358,
+ "machine": "Windows-11-10.0.26300-SP0",
+ "mean_score": 0.9357,
  "page_count_compared": 200,
  "page_count_matches": 195,
  "platform": "linux"
